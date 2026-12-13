@@ -1,4 +1,3 @@
-
 const handleError = (message) => {
   document.getElementById('errorMessage').textContent = message;
 };

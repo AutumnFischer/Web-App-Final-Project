@@ -32,7 +32,14 @@ redisClient.on('error', err => console.log('Redis Client Error', err));
 redisClient.connect().then(() => {
   const app = express();
 
-  app.use(helmet());
+  app.use(helmet({
+    contentSecurityPolicy: {
+      directives: {
+        workerSrc: ["'self'", 'blob:'],
+        connectSrc: ["'self'", 'data:', 'blob:'],
+      },
+    },
+  }));
   app.use('/assets', express.static(path.resolve(`${__dirname}/../hosted/`)));
   app.use(compression());
   app.use(express.urlencoded({ extended: true }));
@@ -41,7 +48,7 @@ redisClient.connect().then(() => {
   app.use(session({
     key: 'sessionid',
     store: new RedisStore({
-        client: redisClient,
+      client: redisClient,
     }),
     secret: 'Grave Jumper',
     resave: false,

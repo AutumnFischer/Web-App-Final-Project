@@ -1,41 +1,32 @@
-// client/highscores.jsx
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
-//Render highscore page and buttons to navigate between pages
 const HighscoresPage = () => {
-    const handleBackToGame = () => {
-        window.location.assign('/game');
-    };
+    const [scores, setScores] = useState([]);
 
-    const handleLogout = () => {
-        window.location.assign('/logout');
-    };
+    useEffect(() => {
+        fetch('/getHighscores')
+            .then((res) => res.json())
+            .then((data) => setScores(data.scores || []))
+            .catch((err) => console.log(err));
+    }, []);
 
     return (
         <main className="highscores-page">
             <header>
                 <h1>Highscores</h1>
-                <div>
-                    <button type="button" onClick={handleBackToGame}>
-                        Back to Game
-                    </button>
-                    <button type="button" onClick={handleLogout}>
-                        Logout
-                    </button>
-                </div>
+                <button type="button" onClick={() => window.location.assign('/game')}>
+                    Back to Game
+                </button>
             </header>
 
-            <section>
-            </section>
+            <ol>
+                {scores.map((entry) => (
+                    <li key={entry._id}>{entry.username}: {entry.highScore}</li>
+                ))}
+            </ol>
         </main>
     );
 };
 
-
-const init = () => {
-    const root = createRoot(document.getElementById('highscores'));
-    root.render(<HighscoresPage />);
-}
-
-window.onload = init();
+createRoot(document.getElementById('scoreboard')).render(<HighscoresPage />);

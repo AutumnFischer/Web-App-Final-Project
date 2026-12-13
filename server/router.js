@@ -16,7 +16,7 @@ const router = (app) => {
 
     app.get('/highscores', mid.requiresSecure, mid.requiresLogin, controllers.Scoreboard.getHighscorePage);
     app.post('/highscores', mid.requiresSecure, mid.requiresLogin, controllers.Scoreboard.submitHighscore);
-    // app.get('/highscores', mid.requiresSecure, mid.requiresLogin, controllers.Scoreboard.getHighscores);
+    app.get('/getHighscores', mid.requiresSecure, mid.requiresLogin, controllers.Scoreboard.getHighscores);
 };
 
 module.exports = router;

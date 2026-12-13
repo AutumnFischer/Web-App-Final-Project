@@ -5,7 +5,7 @@ import { random } from 'underscore';
 
 export async function createGame() {
   const app = new Application();
-  await app.init({ width: 1000, height: 600, background: '#3a3364' });
+  await app.init({ width: 1000, height: 600, background: '#484375' });
 
   let score = 0;
 
@@ -29,7 +29,7 @@ export async function createGame() {
   //create ground
   const grass = new Graphics()
     .rect(0, 450, 1000, 200)
-    .fill('#1c5d3d')
+    .fill('#21443B')
   app.stage.addChild(grass);
 
   const grassBorder = new Graphics()
@@ -41,7 +41,7 @@ export async function createGame() {
   //score tracker
   const scoreText = new Text({
     text: `Score: ${score}`,
-    style: { fill: '#000000', fontSize: 20 },
+    style: { fill: '#000000', fontSize: 35 },
   });
   scoreText.position.set(10, 5);
   app.stage.addChild(scoreText);
@@ -144,7 +144,7 @@ export async function createGame() {
   //add play again button 
   const playAgain = new Graphics()
     .roundRect(350, 225, 300, 75, 5)
-    .fill('#6e6bb3')
+    .fill('#8783d7')
     .stroke({ width: 5, color: '#000000' })
 
   const playAgainText = new Text({
@@ -174,8 +174,9 @@ export async function createGame() {
       resetX += randomGap();
     }
 
-    //reset score
+    //reset score and speed
     score = 0;
+    speed = 5;
 
     spawnCoin();
 
@@ -215,8 +216,8 @@ export async function createGame() {
   app.ticker.add((ticker) => {
     if (!lose) {
 
-      if(score > 500){
-        speed = score/1000 +5;
+      if (score > 500) {
+        speed = score / 1000 + 5;
       }
 
 
@@ -256,6 +257,13 @@ export async function createGame() {
             lose = true;
             player.stop();
             playAgain.visible = true;
+
+            //send score to check if its a high score
+            fetch('/highscores', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ score: Math.round(score) }),
+            }).catch((err) => console.log(err));
           }
         }
       }

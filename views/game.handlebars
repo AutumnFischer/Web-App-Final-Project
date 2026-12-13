@@ -7,9 +7,12 @@
 </head>
 
 <body>
-  <nav><a href="/login"></a>
-    <div class="navlink"><a href="/logout">Log out</a></div>
-  </nav>
+  <header>
+    <nav>
+      <div class="navlink"><a href="/logout">Log out</a></div>
+      <div class="navlink"><a href="/highscores">Highscores</a></div>
+    </nav>
+  </header>
 
   <section id="app">
     <div id="highscore" data-username="{{user.username}}" data-highscore="{{user.highScore}}"></div>

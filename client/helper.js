@@ -1,5 +1,9 @@
 const handleError = (message) => {
-  document.getElementById('errorMessage').textContent = message;
+  const errorElement = globalThis.document?.getElementById('errorMessage');
+
+  if (errorElement) {
+    errorElement.textContent = message;
+  }
 };
 
 const sendPost = async (url, data, handler) => {
@@ -13,15 +17,15 @@ const sendPost = async (url, data, handler) => {
 
   const result = await response.json();
 
-  if(result.redirect) {
-    window.location = result.redirect;
+  if (result.redirect && globalThis.window) {
+    globalThis.window.location = result.redirect;
   }
 
-  if(result.error) {
+  if (result.error) {
     handleError(result.error);
   }
 
-  if(handler) {
+  if (handler) {
     handler(result);
   }
 };
@@ -30,7 +34,7 @@ const hideError = () => {
 };
 
 module.exports = {
-    handleError,
-    sendPost,
-    hideError,
+  handleError,
+  sendPost,
+  hideError,
 };

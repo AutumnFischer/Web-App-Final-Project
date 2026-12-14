@@ -3,6 +3,9 @@ import { Application, Assets, Graphics, Sprite, Text } from 'pixi.js';
 import { GifSprite } from 'pixi.js/gif';
 
 export async function createGame() {
+  const browserWindow = globalThis.window;
+  if (!browserWindow) return null;
+
   const app = new Application();
   await app.init({ width: 1000, height: 600, background: '#484375' });
 
@@ -10,6 +13,7 @@ export async function createGame() {
 
   //create player and grave sprites
   let walkSource = await Assets.load('/assets/img/walk.gif');
+
   let grave1 = await Assets.load('/assets/img/grave.png');
   let grave2 = await Assets.load('/assets/img/grave2.png');
   let grave3 = await Assets.load('/assets/img/grave3.png');
@@ -129,14 +133,22 @@ export async function createGame() {
 
 
   //listen for spacebar press
-  window.addEventListener('keydown', (e) => {
+  const handleKeyDown = (e) => {
     if (e.code === 'Space') {
       e.preventDefault();
       if (!e.repeat) {
         Jump();
       }
     }
-  });
+  };
+
+  browserWindow.addEventListener('keydown', handleKeyDown);
+
+  const destroyApp = app.destroy.bind(app);
+  app.destroy = (...args) => {
+    browserWindow.removeEventListener('keydown', handleKeyDown);
+    destroyApp(...args);
+  };
 
 
   //add play again button 

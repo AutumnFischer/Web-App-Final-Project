@@ -1,7 +1,6 @@
 import 'pixi.js/unsafe-eval';
 import { Application, Assets, Graphics, Sprite, Text } from 'pixi.js';
 import { GifSprite } from 'pixi.js/gif';
-import { random } from 'underscore';
 
 export async function createGame() {
   const app = new Application();
@@ -11,7 +10,6 @@ export async function createGame() {
 
   //create player and grave sprites
   let walkSource = await Assets.load('/assets/img/walk.gif');
-  let jumpSource = await Assets.load('/assets/img/jump.gif');
   let grave1 = await Assets.load('/assets/img/grave.png');
   let grave2 = await Assets.load('/assets/img/grave2.png');
   let grave3 = await Assets.load('/assets/img/grave3.png');
@@ -183,8 +181,53 @@ export async function createGame() {
     //restart game
     playAgain.visible = false;
     lose = false;
+
+    hasContinued = false;
+    continueButton.visible = false;
   });
 
+
+  //continue button
+  let hasContinued = false;
+
+  const continueButton = new Graphics()
+    .roundRect(350, 320, 300, 75, 5)
+    .fill('#e0b84c')
+    .stroke({ width: 5, color: '#000000' });
+
+  const continueText = new Text({
+    text: 'Watch an Ad to Continue?',
+    style: { fill: '#000000', fontSize: 26 },
+  });
+  continueText.anchor.set(0.5);
+  continueText.position.set(500, 357);
+  continueButton.addChild(continueText);
+
+  continueButton.eventMode = 'static';
+  continueButton.cursor = 'pointer';
+  continueButton.visible = false;
+  app.stage.addChild(continueButton);
+
+  continueButton.on('pointertap', () => {
+    hasContinued = true;
+
+    player.y = groundY;
+    moveY = 0;
+    isGrounded = true;
+    player.play();
+
+    //move graves off screen
+    let resetX = app.screen.width;
+    for (const grave of graveArray) {
+      grave.x = resetX;
+      resetX += randomGap();
+    }
+    spawnCoin();
+
+    continueButton.visible = false;
+    playAgain.visible = false;
+    lose = false;
+  });
 
   //start button
   const start = new Graphics()
@@ -257,6 +300,7 @@ export async function createGame() {
             lose = true;
             player.stop();
             playAgain.visible = true;
+            continueButton.visible = !hasContinued;
 
             //send score to check if its a high score
             fetch('/highscores', {

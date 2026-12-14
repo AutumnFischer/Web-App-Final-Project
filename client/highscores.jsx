@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import ChangePassword from './changePassword.jsx';
+import NavBar from './navBar.jsx';
 
 const HighscoresPage = () => {
     const [scores, setScores] = useState([]);
@@ -12,20 +14,17 @@ const HighscoresPage = () => {
     }, []);
 
     return (
-        <main className="highscores-page">
-            <header>
+        <>
+            <NavBar />
+            <main className="highscores-page">
                 <h1>Highscores</h1>
-                <button type="button" onClick={() => window.location.assign('/game')}>
-                    Back to Game
-                </button>
-            </header>
-
-            <ol>
-                {scores.map((entry) => (
-                    <li key={entry._id}>{entry.username}: {entry.highScore}</li>
-                ))}
-            </ol>
-        </main>
+                <ol>
+                    {scores.map((entry) => (
+                        <li key={entry._id}>{entry.username}: {entry.highScore}</li>
+                    ))}
+                </ol>
+            </main>
+        </>
     );
 };
 

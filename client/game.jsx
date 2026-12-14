@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 import { createGame } from './createGame.js';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import HowToPlay from './howToPlay.jsx';
+import NavBar from './navBar.jsx';
 
 export default function GameCanvas() {
   const containerRef = useRef(null);
@@ -25,4 +27,10 @@ export default function GameCanvas() {
   return <div ref={containerRef} />;
 }
 
-createRoot(document.getElementById('game-root')).render(<GameCanvas />);
+createRoot(document.getElementById('game-root')).render(
+  <>
+  <header><NavBar /></header>
+    <HowToPlay />
+    <GameCanvas />
+  </>
+);

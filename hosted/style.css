@@ -6,40 +6,161 @@
 
 html,
 body {
+  
   margin: 0;
   min-height: 100%;
   background-color: #1c1b1b;
   color: #f1edf9;
   font-family: system-ui, sans-serif;
+  line-height: 1.5;
 }
 
 body {
+  --content-width: 600px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
+  overflow-x: clip;
 }
 
-header {
+#app,
+#game-root,
+#scoreboard,
+#account {
   width: 100%;
-  padding: 24px;
-  text-align: center;
-  background-color: #302D30;
-    border: 5px solid #000000;
 }
 
-#app {
-  width: 1010px;
-  margin: 32px 0;
+/* headers */
+nav,
+header {
+  width: 100vw;
+  margin: 0 0 0 calc(50% - 50vw);
 }
 
-#game-root {
-  width: 1010px;
-  height: 610px;
-  border: 5px solid #000000;
+nav,
+header:not(:has(nav)) {
+  padding: 12px max(20px, calc((100vw - var(--content-width)) / 2));
+  background-color: #302d30;
+  border-bottom: 5px solid #000000;
 }
 
 nav {
   display: flex;
-  justify-content: flex-start;
-  margin-top: 16px;
+  align-items: center;
+  gap: 24px;
+}
+
+nav span {
+  margin-right: auto;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+/* links */
+a:link {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+a:visited,
+a:active {
+  color: #a5a2ec;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* page content */
+main {
+  width: 600px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+h1,
+h2 {
+  margin: 32px 0;
+  text-align: center;
+}
+
+#game-root canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+  margin: 16px auto;
+  border: 5px solid #000000;
+}
+
+.how-to-play {
+  width: 1010px;
+  max-width: 100%;
+  margin: 16px auto 0;
+}
+
+.how-to-play button {
+  font-size: 1.2rem;
+}
+
+.how-to-play ul {
+  margin: 8px 0 0;
+}
+
+.box,
+.highscores-page ol {
+  width: 100%;
+  padding: 20px;
+  background-color: #302d30;
+  border: 5px solid #000000;
+}
+
+.box h2 {
+  margin: 16px 0;
+}
+
+.highscores-page ol {
+  margin: 0;
+  padding-left: 48px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* forms and buttons */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input,
+button {
+  padding: 10px 14px;
+  font: inherit;
+  border: 5px solid #000000;
+  border-radius: 5px;
+}
+
+button,
+input[type="submit"] {
+  background-color: #8783d7;
+  color: #000000;
+  cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  background-color: #a5a2ec;
+}
+
+form {
+  width: 100%;
+  max-width: 320px;
+  margin: 24px auto;
+}
+
+form input {
+  width: 100%;
 }

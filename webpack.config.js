@@ -5,6 +5,7 @@ module.exports = {
         app: './client/game.jsx',
         login: './client/login.jsx',
         highscores: './client/highscores.jsx',
+        account: './client/account.jsx',
     },
     module: {
         rules: [

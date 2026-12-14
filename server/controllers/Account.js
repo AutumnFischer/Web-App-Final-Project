@@ -57,9 +57,54 @@ const signup = async (req, res) => {
     }
 };
 
+//allows the user to change the password for their account
+const changePassword = (req, res) => {
+    const { oldPass, newPass, newPass2 } = req.body;
+
+    if (!oldPass || !newPass || !newPass2) {
+        return res.status(400).json({ error: 'All fields are required!' });
+    }
+
+    if (newPass !== newPass2) {
+        return res.status(400).json({ error: 'New passwords do not match!' });
+    }
+
+    return Account.authenticate(req.session.account.username, oldPass, async (err, account) => {
+        if (err || !account) {
+            return res.status(401).json({ error: 'Current password is wrong!' });
+        }
+
+        try {
+            account.password = await Account.generateHash(newPass);
+            await account.save();
+            return res.json({ message: 'Password changed!' });
+        } catch (saveErr) {
+            console.log(saveErr);
+            return res.status(500).json({ error: 'An error occurred!' });
+        }
+    });
+};
+
+const accountPage = (req, res) => res.render('account');
+
+const getAccountInfo = async (req, res) => {
+    try {
+        const account = await Account.findById(req.session.account._id)
+            .select('username highScore')
+            .lean();
+        return res.json({ account });
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({ error: 'Couldn\'t load account' });
+    }
+};
+
 module.exports = {
     loginPage,
     login,
     logout,
     signup,
+    changePassword,
+    accountPage,
+    getAccountInfo,
 };

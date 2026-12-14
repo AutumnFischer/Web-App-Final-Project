@@ -17,6 +17,13 @@ const router = (app) => {
     app.get('/highscores', mid.requiresSecure, mid.requiresLogin, controllers.Scoreboard.getHighscorePage);
     app.post('/highscores', mid.requiresSecure, mid.requiresLogin, controllers.Scoreboard.submitHighscore);
     app.get('/getHighscores', mid.requiresSecure, mid.requiresLogin, controllers.Scoreboard.getHighscores);
+
+    app.post('/changePassword', mid.requiresSecure, mid.requiresLogin, controllers.Account.changePassword);
+
+    app.get('/account', mid.requiresSecure, mid.requiresLogin, controllers.Account.accountPage);
+    app.get('/getAccount', mid.requiresSecure, mid.requiresLogin, controllers.Account.getAccountInfo);
+
+    app.use((req, res) => res.status(404).render('notFound'));
 };
 
 module.exports = router;
